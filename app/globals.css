@@ -2,6 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+  --background: #fafaf8;
+  --foreground: #1a1a1a;
+  --primary: #8b5cf6;
+  --primary-dark: #7c3aed;
+  --accent: #ec4899;
+  --accent-light: #f472b6;
+  --neutral-light: #f3f3f1;
+  --neutral-medium: #e5e5e0;
+  --neutral-dark: #d4d4d0;
+  --text-secondary: #666666;
+  --border: #d4d4d0;
+  --radius: 0.75rem;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -11,4 +28,45 @@
 html,
 body {
   height: 100%;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  h1 {
+    @apply font-serif text-5xl font-bold tracking-tight;
+  }
+
+  h2 {
+    @apply font-serif text-3xl font-bold tracking-tight;
+  }
+
+  h3 {
+    @apply text-xl font-semibold;
+  }
+
+  p {
+    @apply text-text-secondary leading-relaxed;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary-dark transition-colors duration-200 shadow-md hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-neutral-medium text-foreground font-medium rounded-lg hover:bg-neutral-dark transition-colors duration-200;
+  }
+
+  .card {
+    @apply bg-white rounded-xl border border-border shadow-sm hover:shadow-lg transition-shadow duration-200 p-6;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all;
+  }
 }
